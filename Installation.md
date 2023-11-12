@@ -78,7 +78,7 @@ Mit `docker exec -it verkel bundle exec rails db:schema:load` initalisierst du d
 
 Auch der altersabhängige Hungerfaktor muss initial einmal in die Datenbank geladen werden.
 
-`docker exec -it verkel_project_name bundle exec rails hunger_factor:import`
+`docker exec -it verkel bundle exec rails hunger_factor:import`
 
 Danach kannst du mit `docker exec -it verkel bundle exec rails c` auf eine interaktive Ruby-Console wechseln und den ersten Admin-User anlegen.
 
