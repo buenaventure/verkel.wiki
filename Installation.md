@@ -39,12 +39,18 @@ Durch das `--rm`-Flag wird er direkt danach automatisch gelöscht. Dieses Secret
 ## Konfiguration
 Um Verkel zu konfigurieren, muss ein `.env`-File erstellt werden, z.B. unter `/etc/verkel/verkel.env`. Es enthält alle Environment-Variablen, die für den Container gesetzt sein müssen. Dabei die Kommentare weglassen.
 ```
-DATABASE_HOST=172.17.0.1 # IP der Datenbank, unter dieser IP erreicht man den Host aus dem Docker-Container
-DATABASE_USER=verkel # User für die Datenbank
-DATABASE_PASSWORD=s3cret # Das zuvor vergebene Passwort für den Datenbank-User
-DATABASE_NAME=verkel # Name der zuvor erstellten Datenbank
-SECRET_KEY_BASE= # hier das zuvor generierte Secret einfügen
-UPSTREAM_PORT=8080 # der Port, unter dem Verkel erreichbar sein soll
+# IP der Datenbank, unter dieser IP erreicht man den Host aus dem Docker-Container
+DATABASE_HOST=172.17.0.1
+# User für die Datenbank
+DATABASE_USER=verkel
+# Das zuvor vergebene Passwort für den Datenbank-User
+DATABASE_PASSWORD=s3cret
+# Name der zuvor erstellten Datenbank
+DATABASE_NAME=verkel
+# hier das zuvor generierte Secret einfügen
+SECRET_KEY_BASE=
+# der Port, unter dem Verkel erreichbar sein soll
+UPSTREAM_PORT=8080
 RAILS_SERVE_STATIC_FILES=1
 ```
 Der hier verwendete Port sollte nicht öffentlich erreichbar sein! Im Abschnitt NGinX wird beschrieben, wie man Verkel mit NGinX als Reverse-Proxy erreichbar machen kann.
@@ -60,7 +66,8 @@ Requires=docker.service
 
 [Service]
 TimeoutStartSec=0
-EnvironmentFile=/etc/verkel/verkel.env # hier referenzieren wir die Datei aus dem vorherigen Abschnitt
+# hier referenzieren wir die Datei aus dem vorherigen Abschnitt
+EnvironmentFile=/etc/verkel/verkel.env
 ExecStartPre=-/usr/bin/docker kill verkel
 ExecStartPre=-/usr/bin/docker rm verkel
 ExecStart=/usr/bin/docker run --name verkel -p 127.0.0.1:${UPSTREAM_PORT}:3000 \
