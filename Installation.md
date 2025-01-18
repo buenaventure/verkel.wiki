@@ -51,7 +51,6 @@ DATABASE_NAME=verkel
 SECRET_KEY_BASE=
 # der Port, unter dem Verkel erreichbar sein soll
 UPSTREAM_PORT=8080
-RAILS_SERVE_STATIC_FILES=1
 ```
 Der hier verwendete Port sollte nicht öffentlich erreichbar sein! Im Abschnitt NGinX wird beschrieben, wie man Verkel mit NGinX als Reverse-Proxy erreichbar machen kann.
 
